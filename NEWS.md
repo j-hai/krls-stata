@@ -39,6 +39,10 @@ unchanged.
   against the 1.01 baseline and the R package. The `e(Looloss)` lines in
   `dev/baseline_1.01.txt` and `dev/integration_outputs.txt` predate the
   rescaling and will differ.
+* Verified in Stata/MP 17. On the growth example, with and without a
+  binary predictor, R2, lambda, sigma, effective degrees of freedom and
+  the `e(Output)` table are bit-identical to 1.03. Predictions and their
+  standard errors agree to 1e-14 when the data are not re-sorted.
 
 # KRLS Stata 1.03
 
