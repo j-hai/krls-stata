@@ -1,3 +1,45 @@
+# KRLS Stata 1.04
+
+Fixes two bugs that can change reported results. Coefficients, marginal
+effects, standard errors and the selected lambda from `krls` are
+unchanged.
+
+## Bug fixes
+
+* **`kpredict.ado`**: fitted values, standard errors and residuals no
+  longer depend on the order of the rows. `kpredict` re-read the training
+  covariates from the dataset in their current order, or copied stored
+  fitted values into the current order, while the coefficients stayed in
+  estimation order. Sorting the data between `krls` and `kpredict`
+  therefore gave wrong results without any message, in sample and out of
+  sample. Results were correct if the rows had not been reordered since
+  estimation. `krls` now saves the standardized training covariates with
+  the coefficients, and `kpredict` uses those, so the data can be sorted,
+  edited or subset after estimation.
+* **`krls.ado`**: `e(Looloss)`, the output table, the `keep()` dataset
+  and the iteration log now report the sum of squared leave-one-out
+  errors in squared outcome units, as documented. The standardized sum
+  was multiplied by the standard deviation of the outcome instead of its
+  variance. **Reported values therefore differ from earlier versions by a
+  factor of sd(y)**, including the 97.50 printed in Ferwerda, Hainmueller
+  and Hazlett (2017), which becomes 184.96.
+* **`kpredict.ado`**: `kpredict newvar if exp` now predicts for the
+  selected observations only. An `if` that excluded training observations
+  left the covariates and coefficients with different numbers of rows,
+  and one that excluded only other observations was ignored.
+* **`kpredict.ado`**: the documented `fitted` option, dropped in 1.02, is
+  accepted again. Combining `fitted`, `se` and `residuals` is now an
+  error; `se residuals` used to return the outcome minus the standard
+  error.
+* **`kpredict.ado`**: residuals are stored in double precision.
+
+## Tests
+
+* Added `dev/05_kpredict_looloss_tests.do`, which checks these fixes
+  against the 1.01 baseline and the R package. The `e(Looloss)` lines in
+  `dev/baseline_1.01.txt` and `dev/integration_outputs.txt` predate the
+  rescaling and will differ.
+
 # KRLS Stata 1.03
 
 ## Performance

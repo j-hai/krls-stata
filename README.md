@@ -52,10 +52,20 @@ After `krls`, the standard ereturned values are available:
 * `e(R2)` — coefficient of determination
 * `e(lambda)` — chosen regularization parameter
 * `e(sigma)` — kernel bandwidth (default = number of predictors)
-* `e(Looloss)` — leave-one-out loss
+* `e(Looloss)` — sum of squared leave-one-out errors, in squared outcome units
 * `e(Eff_Degrees)` — effective degrees of freedom
 * `e(Output)` — table of average and quantile pointwise derivatives
 * `e(Varcovfit)` — variance-covariance of fitted values (with `vcov` option)
+
+## What's new in 1.04
+
+* `kpredict` results no longer depend on row order. Before 1.04, sorting
+  the data between `krls` and `kpredict` gave wrong fitted values,
+  standard errors and residuals.
+* `e(Looloss)` is now in squared outcome units. Earlier versions reported
+  it too small by a factor of sd(y).
+* `kpredict newvar if exp` now works, and the `fitted` option is accepted
+  again.
 
 ## What's new in 1.02
 
